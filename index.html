@@ -120,12 +120,23 @@
   .tag-dfir{color:var(--sev-high); border-color:rgba(249,115,22,.35); background:rgba(249,115,22,.08);}
 
   /* ===== ABOUT ===== */
-  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:48px; align-items:start;}
-  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid{display:grid; grid-template-columns:1.3fr 0.8fr 1fr; gap:32px; align-items:start;}
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr 1fr;} .about-grid > div:first-child{grid-column:1/-1;} }
+  @media (max-width:560px){ .about-grid{grid-template-columns:1fr;} }
   .about-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px;}
   .about-card .kv{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border); font-size:14px;}
   .about-card .kv:last-child{border-bottom:none;}
   .about-card .kv span:first-child{color:var(--text-dim); font-family:var(--mono); font-size:12.5px;}
+  .portrait-frame{
+    width:100%; aspect-ratio:4/5; border-radius:10px; overflow:hidden; border:1px solid var(--border);
+    margin-bottom:18px; position:relative;
+  }
+  .portrait-frame::after{
+    content:''; position:absolute; inset:0; border-radius:10px; box-shadow:inset 0 0 0 1px rgba(245,166,35,.15);
+    pointer-events:none;
+  }
+  .portrait-frame img{width:100%; height:100%; object-fit:cover; filter:saturate(0.92) contrast(1.03);}
+  .portrait-cap{font-family:var(--mono); font-size:11px; color:var(--text-dim); text-align:center; margin-top:8px; letter-spacing:.04em;}
 
   /* ===== EXPERIENCE (feed) ===== */
   .feed{border-left:2px solid var(--border); margin-left:6px;}
@@ -183,6 +194,11 @@
   /* ===== EXTRAS ===== */
   .extras-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px;}
   .extras-list li{list-style:none; border-left:2px solid var(--amber); padding:6px 0 6px 14px; font-size:14px; color:var(--text-dim);}
+  .extras-grid{display:grid; grid-template-columns:1fr 1.4fr; gap:36px; align-items:center;}
+  @media (max-width:760px){ .extras-grid{grid-template-columns:1fr;} }
+  .ncc-frame{border-radius:10px; overflow:hidden; border:1px solid var(--border); aspect-ratio:4/3;}
+  .ncc-frame img{width:100%; height:100%; object-fit:cover; filter:saturate(0.92) contrast(1.03);}
+  .ncc-cap{font-family:var(--mono); font-size:11px; color:var(--text-dim); text-align:center; margin-top:8px; letter-spacing:.04em;}
 
   /* ===== CONTACT ===== */
   .contact-term{max-width:600px; margin:0 auto; text-align:left;}
@@ -201,13 +217,13 @@
   <nav>
     <span class="prompt">shrividya@security<span style="color:var(--text-dim)">:~$</span><span class="caret"></span></span>
     <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#certifications">certifications</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
     </div>
   </nav>
 </header>
@@ -246,6 +262,12 @@
         <p style="color:var(--text-dim); font-size:15.5px; max-width:640px; margin-top:14px;">
           I'm heading into an M.Sc. in Computer Science with a Security specialization at Paderborn University, and looking for a working student or internship role where I can keep doing exactly this kind of work.
         </p>
+      </div>
+      <div class="reveal">
+        <div class="portrait-frame">
+          <img src="myphoto.jpeg" alt="Portrait of Shrividya Subramanya">
+        </div>
+        <p class="portrait-cap">// shrividya.jpeg — 1x1 aspect, ~651KB</p>
       </div>
       <div class="about-card reveal">
         <div class="kv"><span>LOCATION</span><span>Paderborn, DE</span></div>
@@ -475,14 +497,22 @@
   <div class="wrap">
     <div class="eyebrow">outside-the-lab</div>
     <h2>Achievements & Extracurriculars</h2>
-    <ul class="extras-list">
-      <li class="reveal">Regional Basketball Player (inter-district and regional)</li>
-      <li class="reveal">NCC Cadet — 'C' Certificate Holder</li>
-      <li class="reveal">MC for NCC, Sports & College Events</li>
-      <li class="reveal">Event host & manager for workshops at HEduventure (100+ participants)</li>
-      <li class="reveal">Volunteer — blood donation camps, environmental drives</li>
-      <li class="reveal">Winner, College Fest Ramp Group (1st, 2024 · 2nd, 2023)</li>
-    </ul>
+    <div class="extras-grid">
+      <div class="reveal">
+        <div class="ncc-frame">
+          <img src="nccphoto.jpeg" alt="Shrividya in NCC uniform">
+        </div>
+        <p class="ncc-cap">// nccphoto.jpeg — NCC, 'C' Certificate Holder</p>
+      </div>
+      <ul class="extras-list reveal" style="grid-template-columns:1fr;">
+        <li>Regional Basketball Player (inter-district and regional)</li>
+        <li>NCC Cadet — 'C' Certificate Holder</li>
+        <li>MC for NCC, Sports & College Events</li>
+        <li>Event host & manager for workshops at HEduventure (100+ participants)</li>
+        <li>Volunteer — blood donation camps, environmental drives</li>
+        <li>Winner, College Fest Ramp Group (1st, 2024 · 2nd, 2023)</li>
+      </ul>
+    </div>
   </div>
 </section>
 
