@@ -1,237 +1,546 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shrividya S | Professional Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrividya Subramanya — Cybersecurity Portfolio</title>
+<meta name="description" content="Shrividya Subramanya — SOC, VAPT & Cloud Security. Portfolio of internships, projects and reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0F1C;
+    --surface:#111827;
+    --surface-2:#161F32;
+    --border:#232E45;
+    --text:#E5EAF3;
+    --text-dim:#8B96AC;
+    --amber:#F5A623;
+    --amber-dim:#8a6420;
+    --teal:#2DD4BF;
+    --sev-critical:#EF4444;
+    --sev-high:#F97316;
+    --sev-medium:#F5A623;
+    --sev-info:#38BDF8;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans:'IBM Plex Sans', -apple-system, sans-serif;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;} }
+  body{
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(45,212,191,0.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(245,166,35,0.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  section{padding:88px 24px;}
+  .wrap{max-width:var(--maxw); margin:0 auto;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:'//'; color:var(--amber); opacity:.8;}
+  h1,h2,h3{font-family:var(--sans); font-weight:700; letter-spacing:-0.01em;}
+  h2{font-size:clamp(26px,3.4vw,36px); margin-bottom:10px;}
+  .section-intro{color:var(--text-dim); max-width:620px; margin-bottom:44px; font-size:15.5px;}
 
-  <!-- External CSS -->
-  <link rel="stylesheet" href="styles.css" />
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,15,28,0.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    max-width:var(--maxw); margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .prompt{font-family:var(--mono); font-size:13.5px; color:var(--teal); white-space:nowrap;}
+  .prompt .caret{display:inline-block; width:8px; height:15px; background:var(--amber); margin-left:2px; vertical-align:middle; animation:blink 1.1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .navlinks{display:flex; gap:22px; flex-wrap:wrap; font-family:var(--mono); font-size:13px;}
+  .navlinks a{color:var(--text-dim); transition:color .15s;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--amber); outline:none;}
 
-  <!-- FontAwesome for icons -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-  />
+  /* ===== HERO ===== */
+  .hero{padding-top:76px; padding-bottom:70px;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero-tag{font-family:var(--mono); color:var(--amber); font-size:13.5px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:18px;}
+  .hero h1{font-size:clamp(34px,5.2vw,54px); line-height:1.06; margin-bottom:18px;}
+  .hero h1 span{color:var(--teal);}
+  .hero p.lede{color:var(--text-dim); font-size:17px; max-width:480px; margin-bottom:30px;}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:12px 20px; border-radius:6px;
+    border:1px solid var(--border); transition:all .15s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--amber); color:#1a1200; border-color:var(--amber); font-weight:600;}
+  .btn-primary:hover{background:#ffb63f;}
+  .btn-ghost{color:var(--text); }
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
 
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap"
-    rel="stylesheet"
-  />
+  .terminal{
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    overflow:hidden; box-shadow:0 20px 60px -20px rgba(0,0,0,.6);
+  }
+  .terminal-bar{
+    background:var(--surface-2); padding:10px 14px; display:flex; align-items:center; gap:8px;
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:10px; height:10px; border-radius:50%;}
+  .dot.r{background:#EF4444;} .dot.y{background:#F5A623;} .dot.g{background:#2DD4BF;}
+  .terminal-title{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); margin-left:6px;}
+  .terminal-body{padding:20px 18px; font-family:var(--mono); font-size:13px; min-height:260px;}
+  .terminal-body .line{color:var(--text-dim); margin-bottom:7px; opacity:0; animation:fadeIn .3s forwards;}
+  .terminal-body .line .ok{color:var(--teal);}
+  .terminal-body .line .warn{color:var(--amber);}
+  .terminal-body .line .path{color:var(--text);}
+  @keyframes fadeIn{to{opacity:1;}}
+  .term-caret{display:inline-block; width:7px; height:13px; background:var(--amber); vertical-align:middle; animation:blink 1s steps(1) infinite;}
+
+  /* ===== SEVERITY TAGS ===== */
+  .tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    padding:3px 9px; border-radius:4px; border:1px solid; display:inline-flex; align-items:center; gap:5px;
+  }
+  .tag::before{content:''; width:6px; height:6px; border-radius:50%; background:currentColor;}
+  .tag-cloud{color:var(--sev-info); border-color:rgba(56,189,248,.35); background:rgba(56,189,248,.08);}
+  .tag-vapt{color:var(--sev-critical); border-color:rgba(239,68,68,.35); background:rgba(239,68,68,.08);}
+  .tag-soc{color:var(--sev-medium); border-color:rgba(245,166,35,.35); background:rgba(245,166,35,.08);}
+  .tag-blockchain{color:var(--teal); border-color:rgba(45,212,191,.35); background:rgba(45,212,191,.08);}
+  .tag-dfir{color:var(--sev-high); border-color:rgba(249,115,22,.35); background:rgba(249,115,22,.08);}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:48px; align-items:start;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px;}
+  .about-card .kv{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border); font-size:14px;}
+  .about-card .kv:last-child{border-bottom:none;}
+  .about-card .kv span:first-child{color:var(--text-dim); font-family:var(--mono); font-size:12.5px;}
+
+  /* ===== EXPERIENCE (feed) ===== */
+  .feed{border-left:2px solid var(--border); margin-left:6px;}
+  .feed-item{position:relative; padding:0 0 40px 32px;}
+  .feed-item:last-child{padding-bottom:0;}
+  .feed-item::before{
+    content:''; position:absolute; left:-7px; top:4px; width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--amber);
+  }
+  .feed-head{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px;}
+  .feed-role{font-size:17px; font-weight:700;}
+  .feed-org{color:var(--teal); font-weight:600;}
+  .feed-date{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-left:auto;}
+  .feed-item p{color:var(--text-dim); font-size:14.5px; max-width:680px;}
+  .feed-item ul{margin-top:6px; padding-left:18px; color:var(--text-dim); font-size:14.5px;}
+  .feed-item li{margin-bottom:4px;}
+
+  /* ===== SKILLS ===== */
+  .skill-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px;}
+  .skill-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px;}
+  .skill-card h3{font-family:var(--mono); font-size:12.5px; color:var(--amber); text-transform:uppercase; letter-spacing:.08em; margin-bottom:14px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{font-family:var(--mono); font-size:12.5px; padding:6px 11px; background:var(--surface-2); border:1px solid var(--border); border-radius:5px; color:var(--text);}
+
+  /* ===== PROJECTS ===== */
+  .proj-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:20px;}
+  .proj-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px; display:flex; flex-direction:column; gap:12px; transition:border-color .15s, transform .15s;}
+  .proj-card:hover{border-color:var(--amber); transform:translateY(-2px);}
+  .proj-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .proj-card h3{font-size:17px;}
+  .proj-card p{color:var(--text-dim); font-size:14px; flex-grow:1;}
+  .proj-link{font-family:var(--mono); font-size:12.5px; color:var(--teal); display:inline-flex; align-items:center; gap:6px;}
+  .proj-link:hover{color:var(--amber);}
+  .proj-other{margin-top:30px;}
+  .proj-other-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .proj-other-card{border:1px solid var(--border); border-radius:8px; padding:14px 16px; font-size:13.5px; color:var(--text-dim);}
+  .proj-other-card b{color:var(--text); display:block; margin-bottom:3px; font-size:14px;}
+
+  /* ===== CERTS ===== */
+  .cert-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px;}
+  .cert-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:18px; display:flex; gap:12px; align-items:flex-start;}
+  .cert-badge{width:34px; height:34px; border-radius:50%; border:2px solid var(--teal); color:var(--teal); font-family:var(--mono); font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .cert-card b{font-size:14.5px; display:block;}
+  .cert-card span{color:var(--text-dim); font-size:13px;}
+  .cert-more{margin-top:18px; font-size:13.5px; color:var(--text-dim);}
+  .cert-more b{color:var(--text);}
+
+  /* ===== EDUCATION ===== */
+  .edu-item{border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:14px; background:var(--surface);}
+  .edu-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:4px;}
+  .edu-head b{font-size:16px;}
+  .edu-head span{font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .edu-item p{color:var(--text-dim); font-size:14px;}
+
+  /* ===== EXTRAS ===== */
+  .extras-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px;}
+  .extras-list li{list-style:none; border-left:2px solid var(--amber); padding:6px 0 6px 14px; font-size:14px; color:var(--text-dim);}
+
+  /* ===== CONTACT ===== */
+  .contact-term{max-width:600px; margin:0 auto; text-align:left;}
+  .contact-wrap{text-align:center;}
+  .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:26px;}
+
+  footer{padding:34px 24px; text-align:center; color:var(--text-dim); font-family:var(--mono); font-size:12px; border-top:1px solid var(--border);}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:none;}
+</style>
 </head>
-
 <body>
-  <header>
-    <img src="myphoto.jpeg" alt="Portrait of Shrividya S" class="profile-pic" />
-    <h1>Shrividya S</h1>
-    <p class="subtitle">Blockchain Developer | Full-Stack Engineer | Cybersecurity Enthusiast</p>
 
-    <nav class="main-nav" id="navbar">
-      <a href="#about" class="active">About</a>
+<header>
+  <nav>
+    <span class="prompt">shrividya@security<span style="color:var(--text-dim)">:~$</span><span class="caret"></span></span>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#testimonials">Testimonials</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="contact-icons" aria-label="Contact links">
-      <a href="mailto:shrisvidya28@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/shrividya-s-7a5aba277" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/Shrividya-hub" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
     </div>
-  </header>
+  </nav>
+</header>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      I am a final year Information Science student at Global Academy of Technology, Bengaluru,
-      with a passion for developing innovative blockchain applications, full-stack web projects,
-      and exploring cybersecurity. I have a strong academic record (CGPA: 9.23) and leadership
-      experience as a regional basketball player, an NCC Cadet, and an active event organizer.
-    </p>
-  </section>
-
-  <section id="skills" class="skills">
-    <h2><i class="fas fa-code" aria-hidden="true"></i> Skills</h2>
+<section class="hero">
+  <div class="wrap hero-grid">
     <div>
-      <span class="badge">Python</span>
-      <span class="badge">Java</span>
-      <span class="badge">C</span>
-      <span class="badge">JavaScript</span>
-      <span class="badge">React.js</span>
-      <span class="badge">Node.js</span>
-      <span class="badge">HTML</span>
-      <span class="badge">CSS</span>
-      <span class="badge">Bootstrap</span>
-      <span class="badge">Solidity</span>
-      <span class="badge">Ethereum</span>
-      <span class="badge">Web3.js</span>
-      <span class="badge">MetaMask</span>
-      <span class="badge">MySQL</span>
-      <span class="badge">MongoDB</span>
-      <span class="badge">Kali Linux</span>
-      <span class="badge">Wireshark</span>
-      <span class="badge">Git/GitHub</span>
-      <span class="badge">Power BI</span>
-      <span class="badge">Leadership</span>
-      <span class="badge">Public Speaking</span>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2><i class="fas fa-laptop-code" aria-hidden="true"></i> Projects</h2>
-    <div class="projects">
-      <div class="project-card">
-        <img src="https://img-cdn.inc.com/image/upload/f_webp,c_fit,w_1920,q_auto/images/panoramic/getty_676338290_306191.jpg" alt="Blockchain Supply Chain dApp" />
-        <div class="project-content">
-          <h3>Blockchain-based Supply Chain dApp</h3>
-          <div class="badge">NIC Internship</div>
-          <p>
-            Developed a decentralized supply chain system using Ethereum, Solidity, React, and Web3.js.
-            It enables auditable, tamper-proof records for asset lifecycle with wallet & role-based access.
-          </p>
-          <a href="https://github.com/Shrividya-hub/Blockchain-application-on-supplychain-system" target="_blank" rel="noopener">Project Link →</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <img src="https://ebv2e3r5onu.exactdn.com/wp-content/uploads/2022/07/shutterstock_1274873035-scaled.jpg?strip=all&lossy=1&ssl=1" alt="Skintel AI Disease Detector" />
-        <div class="project-content">
-          <h3>Skintel AI Disease Detector</h3>
-          <div class="badge">Colossus Hackathon</div>
-          <p>
-            AI-powered diagnosis tool using computer vision to classify skin diseases from images.
-            Integrated Groqs ML model with real-time UI.
-          </p>
-          <a href="https://github.com/Shrividya-hub/Skintel_AI" target="_blank" rel="noopener">Project Link →</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/6023e098-c5c0-4544-9a22-4daf3a4ba27a.png" alt="Real-Time Video Conferencing App" />
-        <div class="project-content">
-          <h3>Real-Time Video Conferencing App</h3>
-          <p>
-            Peer-to-peer video app built with WebRTC, PeerJS, Socket.IO, and Node.js for seamless live messaging and media control.
-          </p>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <img src="https://www.treehugger.com/thmb/jVi03pwG3id7lO7ASAOTTR56JKw=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-556592235-2637cd662c944f99922063e82da790e3.jpg" alt="LUMINA: LED-based Street Lighting" />
-        <div class="project-content">
-          <h3>LUMINA: LED-based Street Lighting</h3>
-          <div class="badge">Mini Project</div>
-          <p>
-            Smart street lighting network with sensor-based light adjustment, automated via LDR and IR sensors. Embedded C and Arduino driven.
-          </p>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <img src="https://info.ehl.edu/hubfs/Blog-EHL-Insights/Blog-Header-EHL-Insights/AdobeStock_264542845.jpeg" alt="SAP Hackfest Food Repurpose Platform" />
-        <div class="project-content">
-          <h3>SAP Hackfest Food Repurpose Platform</h3>
-          <div class="badge">SAP Hackfest 2025</div>
-          <p>
-            Sustainability platform using React, Python, MongoDB, and AI-based food allocation logistics to reduce food waste.
-          </p>
-        </div>
+      <div class="hero-tag">Cybersecurity Enthusiast · SOC · VAPT · Cloud Security</div>
+      <h1>Shrividya<br>Subramanya<span>.</span></h1>
+      <p class="lede">Security-focused Information Science graduate finding what's broken before someone else does — across SOC operations, cloud security, VAPT and DFIR. AWS Certified Cloud Practitioner. Incoming M.Sc. Computer Science (Security) student, Paderborn University, Germany.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#experience">View experience →</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
       </div>
     </div>
-  </section>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title">scan.sh — profile-recon</span>
+      </div>
+      <div class="terminal-body" id="termBody"></div>
+    </div>
+  </div>
+</section>
 
-  <section id="achievements">
-    <h2><i class="fas fa-trophy" aria-hidden="true"></i> Achievements & Extracurriculars</h2>
-    <ul>
-      <li><i class="fas fa-basketball-ball" aria-hidden="true"></i> Regional Basketball Player (Inter-district and regional)</li>
-      <li><i class="fas fa-certificate" aria-hidden="true"></i> NCC Cadet (B Certificate Holder)</li>
-      <li><i class="fas fa-microphone-alt" aria-hidden="true"></i> MC for NCC, Sports & College Events</li>
-      <li><i class="fas fa-users" aria-hidden="true"></i> Event Host and Manager for Workshops at 
-        <a href="https://heduventure.com/" target="_blank" rel="noopener">HEduventure →</a> (100+ participants)</li>
-      <li><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Volunteer: Blood donation camps, environmental drives</li>
-      <li><i class="fas fa-medal" aria-hidden="true"></i> Winner: College Fest Ramp Group (1st place 2024, 2nd place 2023)</li>
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">whoami</div>
+    <h2>About</h2>
+    <p class="section-intro">Based in Paderborn, Germany.</p>
+    <div class="about-grid">
+      <div class="reveal">
+        <p style="color:var(--text-dim); font-size:15.5px; max-width:640px;">
+          I'm a security-focused engineer who learns best by breaking things properly and writing up how to fix them. Over the past year and a half I've moved through SOC operations, VAPT, DFIR, and cloud security — building automated detection tooling, running penetration tests against deliberately vulnerable infrastructure, and documenting findings the way a real report demands: severity, PoC, reproduction steps, remediation.
+        </p>
+        <p style="color:var(--text-dim); font-size:15.5px; max-width:640px; margin-top:14px;">
+          I'm heading into an M.Sc. in Computer Science with a Security specialization at Paderborn University, and looking for a working student or internship role where I can keep doing exactly this kind of work.
+        </p>
+      </div>
+      <div class="about-card reveal">
+        <div class="kv"><span>LOCATION</span><span>Paderborn, DE</span></div>
+        <div class="kv"><span>DEGREE</span><span>B.E. Info. Science, 9.30 CGPA</span></div>
+        <div class="kv"><span>NEXT</span><span>M.Sc. CS (Security), Paderborn</span></div>
+        <div class="kv"><span>CERTIFIED</span><span>AWS Cloud Practitioner</span></div>
+        <div class="kv"><span>LOOKING FOR</span><span>Security internship / working student</span></div>
+        <div class="kv"><span>LANGUAGES</span><span>EN (C1) · DE (A2) · HI (B1) · KN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="eyebrow">alert-feed</div>
+    <h2>Experience</h2>
+    <p class="section-intro">Five internships across security domains — chronologically, most recent first.</p>
+    <div class="feed">
+
+      <div class="feed-item reveal">
+        <div class="feed-head">
+          <span class="tag tag-cloud">Cloud</span>
+          <span class="feed-role">Security Operations Intern</span>
+          <span class="feed-org">— SECOPS24</span>
+          <span class="feed-date">06/2026 – 08/2026</span>
+        </div>
+        <ul>
+          <li>Contributed to FUSE (Fast Unified Shipping Engine), a zero-touch cloud deployment platform, cutting deployment time from 2–5 days to under 10 minutes via automated security scanning, infrastructure provisioning and CI/CD.</li>
+          <li>Worked with AWS ECS, Keycloak OIDC, Terraform, GitHub Actions, FastAPI, Python and Next.js.</li>
+        </ul>
+      </div>
+
+      <div class="feed-item reveal">
+        <div class="feed-head">
+          <span class="tag tag-soc">SOC</span>
+          <span class="feed-role">Cybersecurity Trainee</span>
+          <span class="feed-org">— ANSR & NI Cybersecurity Training Program</span>
+          <span class="feed-date">05/2026 – 07/2026</span>
+        </div>
+        <ul>
+          <li>Completed an intensive hands-on program covering VAPT, SOC/SIEM, DFIR, threat hunting, cloud security and GRC using Burp Suite, Splunk, Wireshark, Nessus, Volatility, SonarQube and Semgrep.</li>
+        </ul>
+      </div>
+
+      <div class="feed-item reveal">
+        <div class="feed-head">
+          <span class="tag tag-vapt">VAPT</span>
+          <span class="feed-role">Cybersecurity Intern</span>
+          <span class="feed-org">— RankBook Learning & Software Solutions</span>
+          <span class="feed-date">02/2026 – 05/2026</span>
+        </div>
+        <ul>
+          <li>Built ThreatGuard, a real-time network attack detection system that automatically blocks malicious IPs.</li>
+          <li>Built ChainGuard, an SBOM-based vulnerability scanner integrated with NVD/OSV for supply-chain risk analysis.</li>
+        </ul>
+      </div>
+
+      <div class="feed-item reveal">
+        <div class="feed-head">
+          <span class="tag tag-dfir">Recon</span>
+          <span class="feed-role">Cybersecurity Intern</span>
+          <span class="feed-org">— ShadowFox</span>
+          <span class="feed-date">12/2025</span>
+        </div>
+        <ul>
+          <li>Performed port scanning, service enumeration and directory brute-forcing with Nmap.</li>
+          <li>Analyzed live network traffic and identified anomalies using Wireshark.</li>
+        </ul>
+      </div>
+
+      <div class="feed-item reveal">
+        <div class="feed-head">
+          <span class="tag tag-blockchain">Blockchain</span>
+          <span class="feed-role">Blockchain Intern</span>
+          <span class="feed-org">— National Informatics Centre (NIC), Government of India</span>
+          <span class="feed-date">06/2025 – 07/2025</span>
+        </div>
+        <ul>
+          <li>Deployed Ethereum smart contracts in Solidity.</li>
+          <li>Built a React.js/Web3.js frontend with MetaMask-based wallet authentication and role-based access control.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">stack</div>
+    <h2>Skills</h2>
+    <p class="section-intro">Tooling grouped the way I actually use it.</p>
+    <div class="skill-groups">
+      <div class="skill-card reveal">
+        <h3>Security & GRC</h3>
+        <div class="chips">
+          <span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Nessus</span>
+          <span class="chip">Wireshark</span><span class="chip">Kali Linux</span><span class="chip">Splunk</span>
+          <span class="chip">Volatility</span><span class="chip">Semgrep</span><span class="chip">ISO 27001</span>
+          <span class="chip">ISMS</span><span class="chip">Risk Assessment</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Cloud</h3>
+        <div class="chips">
+          <span class="chip">AWS IAM</span><span class="chip">EC2</span><span class="chip">S3</span>
+          <span class="chip">CloudTrail</span><span class="chip">CloudWatch</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Programming & Web</h3>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">React.js</span>
+          <span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Solidity</span>
+          <span class="chip">Git/GitHub</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Languages</h3>
+        <div class="chips">
+          <span class="chip">English — C1</span><span class="chip">German — A2</span>
+          <span class="chip">Hindi — B1</span><span class="chip">Kannada — Native</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="eyebrow">findings</div>
+    <h2>Projects</h2>
+    <p class="section-intro">Independent security tooling, plus a full VAPT / CTF report portfolio.</p>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>ThreatGuard</h3><span class="tag tag-vapt">Python</span></div>
+        <p>Real-time network threat detection system that monitors traffic and automatically blocks malicious IPs.</p>
+        <a class="proj-link" href="https://github.com/Shrividya-hub/ThreatGuard" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>ChainGuard</h3><span class="tag tag-cloud">Supply Chain</span></div>
+        <p>SBOM-based vulnerability scanner that cross-references project dependencies against NVD/OSV databases to flag supply-chain security risks.</p>
+        <a class="proj-link" href="https://github.com/Shrividya-hub/ChainGuard" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>Morpheus</h3><span class="tag tag-soc">AI Security</span></div>
+        <p>AI-powered scanner that evaluates AI/ML systems for security vulnerabilities in real time and generates actionable risk reports for remediation.</p>
+        <a class="proj-link" href="https://github.com/Shrividya-hub/Morpheus" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>VAPT / WAPT & CTF Reports</h3><span class="tag tag-vapt">Report Portfolio</span></div>
+        <p>Penetration testing and CTF write-ups covering Broken Access Control, Stored XSS, Clickjacking and misconfigurations — findings, severity, PoCs, reproduction steps and remediation. AWS exploitation practiced via CloudGoat and Metasploitable; SQLi/XSS/CSRF/SSRF/IDOR via PortSwigger labs.</p>
+        <a class="proj-link" href="#" target="_blank" rel="noopener">Full report portfolio →</a>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>Blockchain Supply Chain dApp</h3><span class="tag tag-blockchain">NIC Internship</span></div>
+        <p>Decentralized supply chain system on Ethereum with Solidity, React and Web3.js — auditable, tamper-proof asset lifecycle records with wallet & role-based access.</p>
+        <a class="proj-link" href="https://github.com/Shrividya-hub/Blockchain-application-on-supplychain-system" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+    </div>
+
+    <div class="proj-other reveal">
+      <h3 style="font-family:var(--mono); font-size:12.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em; margin-bottom:14px;">Other builds</h3>
+      <div class="proj-other-list">
+        <div class="proj-other-card"><b>Skintel AI Disease Detector</b>Computer-vision skin disease classifier — Colossus Hackathon.</div>
+        <div class="proj-other-card"><b>Real-Time Video Conferencing App</b>Peer-to-peer video app with WebRTC, PeerJS, Socket.IO & Node.js.</div>
+        <div class="proj-other-card"><b>LUMINA</b>Sensor-driven smart street lighting — Embedded C & Arduino.</div>
+        <div class="proj-other-card"><b>SAP Hackfest Food Repurpose Platform</b>React + Python + MongoDB food-waste allocation platform — SAP Hackfest 2025.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="eyebrow">verified</div>
+    <h2>Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-badge">✓</div>
+        <div><b>AWS Certified Cloud Practitioner</b><span>CLF-C02</span></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge">✓</div>
+        <div><b>IBM Cyber Security Fundamentals</b><span>IBM</span></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge">✓</div>
+        <div><b>Cybersecurity Training</b><span>ANSR & NI</span></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge">✓</div>
+        <div><b>NCC — 'C' Certificate Holder</b><span>National Cadet Corps</span></div>
+      </div>
+    </div>
+    <p class="cert-more"><b>Also completed:</b> HTML & CSS and Java (Infosys Springboard), CTF Challenge Workshop (IISc), Power BI (Infosys Springboard), Prompt Design (Google Cloud), Software Engineering Simulation (Goldman Sachs, Forage), Solutions Architecture (AWS, Forage), Cybersecurity Simulation (MasterCard, Forage).</p>
+  </div>
+</section>
+
+<section id="education" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="eyebrow">education</div>
+    <h2>Education</h2>
+    <div class="edu-item reveal">
+      <div class="edu-head"><b>M.Sc. Computer Science, Security Specialization</b><span>Oct 2026 – 2028</span></div>
+      <p>Paderborn University, Germany</p>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-head"><b>B.E., Information Science and Engineering</b><span>2022 – 2026</span></div>
+      <p>Global Academy of Technology, Bengaluru — CGPA 9.30 / 10</p>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-head"><b>Higher & Secondary Schooling</b><span>2017 – 2021</span></div>
+      <p>PM Shri Jawahar Navodaya Vidyalaya, Madikeri — XII: 90.6% · X: 91.8%</p>
+    </div>
+  </div>
+</section>
+
+<section id="extras">
+  <div class="wrap">
+    <div class="eyebrow">outside-the-lab</div>
+    <h2>Achievements & Extracurriculars</h2>
+    <ul class="extras-list">
+      <li class="reveal">Regional Basketball Player (inter-district and regional)</li>
+      <li class="reveal">NCC Cadet — 'C' Certificate Holder</li>
+      <li class="reveal">MC for NCC, Sports & College Events</li>
+      <li class="reveal">Event host & manager for workshops at HEduventure (100+ participants)</li>
+      <li class="reveal">Volunteer — blood donation camps, environmental drives</li>
+      <li class="reveal">Winner, College Fest Ramp Group (1st, 2024 · 2nd, 2023)</li>
     </ul>
-  </section>
+  </div>
+</section>
 
-  <section id="certificates" class="certificates">
-    <h2><i class="fas fa-award" aria-hidden="true"></i> Certificates</h2>
-    <ul>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i> HTML & CSS, Infosys Spring Board</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i> JAVA, Infosys Spring Board</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i> CTF Challenge Workshop, IISC</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i> Software Engineering Simulation, Goldman Sachs (Forage)</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i> Solutions Architecture, AWS (Forage)</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i> Cybersecurity Simulation, MasterCard (Forage)</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i> Power BI, Infosys Spring Board</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i> Prompt Design, Google Cloud</li>
-    </ul>
-  </section>
+<section id="contact" style="background:var(--surface); border-top:1px solid var(--border);">
+  <div class="wrap contact-wrap">
+    <div class="eyebrow" style="justify-content:center;">connect</div>
+    <h2>Get in touch</h2>
+    <p class="section-intro" style="margin:0 auto 0;">Open to working student and internship roles in cybersecurity — SOC, VAPT, cloud security, or DFIR.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:shrisvidya28@gmail.com">shrisvidya28@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shrividya-s-7a5aba277" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/Shrividya-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
 
-  <section id="testimonials">
-    <h2>Testimonials</h2>
-    <p class="testimonial">
-      "Shrividya's expertise in blockchain development and leadership made a big impact on our internship project. Always proactive and solution-oriented."
-    </p>
-    <p class="testimonial-footer">- Internship Mentor, NIC</p>
-    <p class="testimonial">
-      "An outstanding coder with a passion for innovation and keen attention to detail, Shrividya is a true asset to any team."
-    </p>
-    <p class="testimonial-footer">- Hackfest Team Lead</p>
-  </section>
+<footer>© 2026 Shrividya Subramanya — built from source, not a template.</footer>
 
-  <section id="contact">
-    <h2>Contact Me</h2>
-    <p>Feel free to reach out via any of the platforms below for project collaboration, job opportunities, or just to say hello!</p>
-    <p>
-      <a href="mailto:shrisvidya28@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> shrisvidya28@gmail.com</a><br />
-      <a href="https://www.linkedin.com/in/shrividya-s-7a5aba277" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a><br />
-      <a href="https://github.com/Shrividya-hub" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-    </p>
-  </section>
+<script>
+  // Hero terminal boot sequence
+  (function(){
+    var lines = [
+      { html: '<span class="path">$ ./scan.sh --target=shrividya</span>' },
+      { html: 'Loading profile ... <span class="ok">done</span>' },
+      { html: 'Scanning experience ... <span class="ok">5 internships found</span>' },
+      { html: 'Ports open: <span class="warn">SOC</span> <span class="warn">VAPT</span> <span class="warn">CLOUD</span> <span class="warn">DFIR</span>' },
+      { html: 'Certifications: <span class="ok">AWS-CLF-C02 verified</span>' },
+      { html: 'Status: <span class="ok">available for internship / working student</span>' },
+      { html: '<span class="path">$ _</span>' }
+    ];
+    var body = document.getElementById('termBody');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <footer>
-    &copy; 2025 Shrividya S. Portfolio Website.
-  </footer>
-
-  <script>
-    const sections = document.querySelectorAll("section");
-    const navLinks = document.querySelectorAll("nav.main-nav a");
-
-    function updateActiveLink() {
-      let current = "";
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 90;
-        if (window.pageYOffset >= sectionTop) {
-          current = section.getAttribute("id");
-        }
-      });
-
-      navLinks.forEach((link) => {
-        link.classList.remove("active");
-        if (link.getAttribute("href").includes(current)) {
-          link.classList.add("active");
-        }
+    function render(all){
+      body.innerHTML = '';
+      lines.forEach(function(l, i){
+        var div = document.createElement('div');
+        div.className = 'line';
+        div.innerHTML = l.html;
+        if(all){ div.style.opacity = 1; } else { div.style.animationDelay = (i*0.32)+'s'; }
+        body.appendChild(div);
       });
     }
+    render(reduced);
+  })();
 
-    window.addEventListener("scroll", updateActiveLink);
-    window.addEventListener("resize", updateActiveLink);
-    document.addEventListener("DOMContentLoaded", updateActiveLink);
-
-    document.querySelectorAll('nav.main-nav a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(updateActiveLink, 300);
-        }
+  // Scroll reveal
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
       });
-    });
-  </script>
+    }, { threshold:0.12 });
+    items.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
 </body>
 </html>
