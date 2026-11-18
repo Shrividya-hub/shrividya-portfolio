@@ -2,7 +2,7 @@
 
 Personal portfolio site: [shrividya-hub.github.io/shrividya-portfolio](https://shrividya-hub.github.io/shrividya-portfolio/)
 
-A single-page site covering experience, projects, certifications, and education — focused on cybersecurity (SOC, VAPT, cloud security, DFIR).
+A single-page site covering experience, projects, certifications, and education — focused on AI security and cybersecurity (cloud security, application security, VAPT, SOC).
 
 ## Stack
 
