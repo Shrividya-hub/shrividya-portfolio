@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shrividya Subramanya — AI & Cybersecurity Portfolio</title>
-<meta name="description" content="Shrividya Subramanya — M.Sc. Computer Science student at Paderborn University. AI security, cloud security and application security. Portfolio of internships and projects.">
+<title>Shrividya Subramanya — Cloud & Application Security · Working Student</title>
+<meta name="description" content="Shrividya Subramanya — M.Sc. Computer Science (IT Security) student at Paderborn University. Open to working student roles in cloud, application and AI security from January 2027, up to 20 h/week.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shrividya Subramanya — Cloud & Application Security">
+<meta property="og:description" content="M.Sc. CS (IT Security) student in Paderborn. Open to working student roles from Jan 2027 · up to 20 h/week.">
+<meta property="og:url" content="https://shrividya-hub.github.io/shrividya-portfolio/">
+<meta property="og:image" content="https://shrividya-hub.github.io/shrividya-portfolio/myphoto.jpeg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0A0F1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -205,6 +212,20 @@
   .contact-wrap{text-align:center;}
   .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:26px;}
 
+  /* ===== AVAILABILITY + IMPACT ===== */
+  .avail{margin-top:22px; display:flex; flex-wrap:wrap; gap:8px;}
+  .avail span{font-family:var(--mono); font-size:12px; color:var(--text); padding:6px 10px; border:1px solid var(--border); border-radius:5px; background:var(--surface);}
+  .avail span.live{color:var(--teal); border-color:rgba(45,212,191,.4);}
+  .avail span.live::before{content:'●'; margin-right:6px; animation:blink 1.6s steps(1) infinite;}
+  .impact{padding:0 24px 70px;}
+  .impact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  @media (max-width:860px){ .impact-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:18px 18px 16px;}
+  .stat b{display:block; font-family:var(--mono); font-size:26px; color:var(--amber); line-height:1.15; margin-bottom:6px;}
+  .stat span{font-size:13.5px; color:var(--text-dim);}
+  .feed-mode{margin-left:auto;} .feed-mode + .feed-date{margin-left:0;}
+  .feed-mode{font-family:var(--mono); font-size:11px; color:var(--teal); border:1px solid rgba(45,212,191,.35); border-radius:4px; padding:1px 7px;}
+
   footer{padding:34px 24px; text-align:center; color:var(--text-dim); font-family:var(--mono); font-size:12px; border-top:1px solid var(--border);}
 
   .reveal{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
@@ -223,6 +244,7 @@
       <a href="#projects">Projects</a>
       <a href="#certifications">Certifications</a>
       <a href="#education">Education</a>
+      <a href="CV_Shrividya_Subramanya.pdf" download style="color:var(--amber)">CV ↓</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
@@ -231,12 +253,20 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="hero-tag">M.Sc. CS Student · AI Security · Cloud Security · AppSec</div>
+      <div class="hero-tag">Working student · Cloud & Application Security · AI Security</div>
       <h1>Shrividya<br>Subramanya<span>.</span></h1>
-      <p class="lede">Security-focused M.Sc. Computer Science student at Paderborn University, Germany. I build tools that find what's broken before someone else does — including an AI security scanner for AI systems, network attack detection and supply-chain risk analysis. AWS Certified Cloud Practitioner. Looking for a working student role in IT and AI security.</p>
+      <p class="lede">M.Sc. Computer Science (IT Security) student at Paderborn University. I secure CI/CD pipelines on AWS, run VAPT and write clear findings, and build Python security tools. Looking for a working student role in IT, cloud or AI security.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">View projects →</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-primary" href="CV_Shrividya_Subramanya.pdf" download>Download CV ↓</a>
+        <a class="btn btn-ghost" href="mailto:shrividya2026@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="#projects">View projects →</a>
+      </div>
+      <div class="avail">
+        <span class="live">Available from Jan 2027</span>
+        <span>Up to 20 h/week</span>
+        <span>Paderborn · on-site, hybrid or remote</span>
+        <span>Valid student residence permit</span>
+        <span>English C1 · German A2</span>
       </div>
     </div>
     <div class="terminal">
@@ -246,6 +276,15 @@
       </div>
       <div class="terminal-body" id="termBody"></div>
     </div>
+  </div>
+</section>
+
+<section class="impact" aria-label="Highlights">
+  <div class="wrap impact-grid">
+    <div class="stat reveal"><b>&lt;10 min</b><span>deployment time at SECOPS24, down from 2–5 days (automated security scans in CI/CD)</span></div>
+    <div class="stat reveal"><b>6</b><span>internships &amp; trainings in cloud security, VAPT, SOC and backend development</span></div>
+    <div class="stat reveal"><b>9.30/10</b><span>B.E. CGPA (≈ 1.4 in the German system)</span></div>
+    <div class="stat reveal"><b>AWS</b><span>Certified Cloud Practitioner (CLF-C02)</span></div>
   </div>
 </section>
 
@@ -260,7 +299,7 @@
           I'm a security-focused engineer who learns best by breaking things properly and writing up how to fix them. Over the past year and a half I've worked across cloud security, application security, VAPT and SOC operations — building automated detection tooling, assessing supply-chain risk and running penetration tests against deliberately vulnerable infrastructure, with findings documented the way a real report demands: severity, PoC, reproduction steps, remediation.
         </p>
         <p style="color:var(--text-dim); font-size:15.5px; max-width:640px; margin-top:14px;">
-          Lately my focus has moved to AI security. I built Morpheus, a scanner that assesses AI systems for vulnerabilities and risk, and I work with LLM and vision-model APIs to understand how these tools behave. I'm currently studying M.Sc. Computer Science at Paderborn University and looking for a working student role where I can help secure AI-powered tools.
+          Lately my focus has moved to AI security. I co-built Morpheus (team project), a scanner that assesses AI systems for vulnerabilities and risk, and I work with LLM and vision-model APIs to understand how these tools behave. I'm currently studying M.Sc. Computer Science at Paderborn University and looking for a working student role where I can help secure AI-powered tools.
         </p>
       </div>
       <div class="reveal">
@@ -276,7 +315,8 @@
         <div class="kv"><span>CERTIFIED</span><span>AWS Cloud Practitioner</span></div>
         <div class="kv"><span>FOCUS</span><span>AI security · Cloud · AppSec</span></div>
         <div class="kv"><span>LOOKING FOR</span><span>Working student, IT / AI security</span></div>
-        <div class="kv"><span>LANGUAGES</span><span>EN (C1) · DE (A2) · HI (B1) · KN (C2)</span></div>
+        <div class="kv"><span>AVAILABLE</span><span>Jan 2027 · up to 20 h/week</span></div>
+        <div class="kv"><span>LANGUAGES</span><span>EN (C1) · DE (A2) · HI (B1) · KN (Native)</span></div>
       </div>
     </div>
   </div>
@@ -286,78 +326,73 @@
   <div class="wrap">
     <div class="eyebrow">alert-feed</div>
     <h2>Experience</h2>
-    <p class="section-intro">Internships and training across cloud, application and network security — the most security-relevant work first.</p>
+    <p class="section-intro">Internships and training across cloud, application and network security — newest first.</p>
     <div class="feed">
       <div class="feed-item reveal">
         <div class="feed-head">
           <span class="tag tag-cloud">Cloud</span>
-          <span class="feed-role">Security Operations Intern</span>
+          <span class="feed-role">Cloud Security Operations Intern</span>
           <span class="feed-org">— SECOPS24</span>
-          <span class="feed-date">06/2026 – 08/2026</span>
+          <span class="feed-mode">Remote</span><span class="feed-date">Jun – Aug 2026</span>
         </div>
         <ul>
           <li>Contributed to FUSE (Fast Unified Shipping Engine), a zero-touch cloud deployment platform, cutting deployment time from 2–5 days to under 10 minutes via automated security scanning, infrastructure provisioning and CI/CD.</li>
           <li>Worked with AWS ECS, Keycloak OIDC, Terraform, GitHub Actions, FastAPI, Python and Next.js.</li>
         </ul>
       </div>
-
+      <div class="feed-item reveal">
+        <div class="feed-head">
+          <span class="tag tag-soc">SOC</span>
+          <span class="feed-role">SOC Trainee</span>
+          <span class="feed-org">— ANSR & NI Cybersecurity Training Program</span>
+          <span class="feed-date">May – Jul 2026</span>
+        </div>
+        <ul>
+          <li>Completed an intensive hands-on program covering VAPT, SOC/SIEM, DFIR, threat hunting, cloud security and GRC (ISO 27001) using Burp Suite, Splunk, Wireshark, Nessus, Volatility, SonarQube and Semgrep. Top performer of the cohort.</li>
+        </ul>
+      </div>
       <div class="feed-item reveal">
         <div class="feed-head">
           <span class="tag tag-vapt">VAPT</span>
-          <span class="feed-role">Cybersecurity Intern</span>
+          <span class="feed-role">Cyber Security (VAPT) Intern</span>
           <span class="feed-org">— RankBook Learning & Software Solutions</span>
-          <span class="feed-date">02/2026 – 05/2026</span>
+          <span class="feed-mode">Hybrid</span><span class="feed-date">Feb – May 2026</span>
         </div>
         <ul>
           <li>Built ThreatGuard, a real-time network attack detection system that automatically blocks malicious IPs.</li>
           <li>Built ChainGuard, an SBOM-based vulnerability scanner integrated with NVD/OSV for supply-chain risk analysis.</li>
         </ul>
       </div>
-
-      <div class="feed-item reveal">
-        <div class="feed-head">
-          <span class="tag tag-dfir">Recon</span>
-          <span class="feed-role">Cybersecurity Intern</span>
-          <span class="feed-org">— ShadowFox</span>
-          <span class="feed-date">12/2025</span>
-        </div>
-        <ul>
-          <li>Performed port scanning, service enumeration and directory brute-forcing with Nmap.</li>
-          <li>Analyzed live network traffic and identified anomalies using Wireshark.</li>
-        </ul>
-      </div>
-
-      <div class="feed-item reveal">
-        <div class="feed-head">
-          <span class="tag tag-soc">SOC</span>
-          <span class="feed-role">Cybersecurity Trainee</span>
-          <span class="feed-org">— ANSR & NI Cybersecurity Training Program</span>
-          <span class="feed-date">05/2026 – 07/2026</span>
-        </div>
-        <ul>
-          <li>Completed an intensive hands-on program covering VAPT, SOC/SIEM, DFIR, threat hunting, cloud security and GRC using Burp Suite, Splunk, Wireshark, Nessus, Volatility, SonarQube and Semgrep.</li>
-        </ul>
-      </div>
-
       <div class="feed-item reveal">
         <div class="feed-head">
           <span class="tag tag-cloud">Backend</span>
-          <span class="feed-role">Full-Stack / Blockchain Developer Intern</span>
+          <span class="feed-role">Backend / Full-Stack &amp; Blockchain Developer Intern</span>
           <span class="feed-org">— Insfers</span>
-          <span class="feed-date">01/2026 – 05/2026</span>
+          <span class="feed-mode">Remote</span><span class="feed-date">Jan – May 2026</span>
         </div>
         <ul>
           <li>Built backend services and dashboards for a USDC-based on-chain payments platform, including Payment Intents, Checkout Sessions and claimable refund workflows.</li>
           <li>Developed APIs and webhook pipelines for real-time payment tracking, API key management and test-mode simulation.</li>
         </ul>
       </div>
-
+      <div class="feed-item reveal">
+        <div class="feed-head">
+          <span class="tag tag-dfir">Recon</span>
+          <span class="feed-role">Recon Cybersecurity Intern</span>
+          <span class="feed-org">— ShadowFox</span>
+          <span class="feed-mode">Remote</span><span class="feed-date">Dec 2025</span>
+        </div>
+        <ul>
+          <li>Performed port scanning, service enumeration and directory brute-forcing with Nmap.</li>
+          <li>Analyzed live network traffic and identified anomalies using Wireshark.</li>
+        </ul>
+      </div>
       <div class="feed-item reveal">
         <div class="feed-head">
           <span class="tag tag-blockchain">Blockchain</span>
-          <span class="feed-role">Blockchain Intern</span>
+          <span class="feed-role">Blockchain Project Intern</span>
           <span class="feed-org">— National Informatics Centre (NIC), Government of India</span>
-          <span class="feed-date">06/2025 – 07/2025</span>
+          <span class="feed-date">Jun – Jul 2025</span>
         </div>
         <ul>
           <li>Deployed Ethereum smart contracts in Solidity.</li>
@@ -387,7 +422,7 @@
         <div class="chips">
           <span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Nessus</span>
           <span class="chip">Wireshark</span><span class="chip">Kali Linux</span><span class="chip">Splunk</span>
-          <span class="chip">Volatility</span><span class="chip">Semgrep</span><span class="chip">ISO 27001</span>
+          <span class="chip">Volatility</span><span class="chip">Semgrep</span><span class="chip">SonarQube</span><span class="chip">OWASP Top 10</span><span class="chip">ISO 27001</span>
           <span class="chip">ISMS</span><span class="chip">Risk Assessment</span>
         </div>
       </div>
@@ -396,13 +431,13 @@
         <div class="chips">
           <span class="chip">AWS IAM</span><span class="chip">EC2</span><span class="chip">S3</span>
           <span class="chip">CloudTrail</span><span class="chip">CloudWatch</span>
-          <span class="chip">Terraform</span><span class="chip">CI/CD</span>
+          <span class="chip">ECS</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span><span class="chip">CI/CD</span><span class="chip">Keycloak (OIDC)</span>
         </div>
       </div>
       <div class="skill-card reveal">
         <h3>Programming & Web</h3>
         <div class="chips">
-          <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">React.js</span>
+          <span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">FastAPI</span><span class="chip">React.js</span><span class="chip">Next.js</span>
           <span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Solidity</span>
           <span class="chip">Git/GitHub</span>
         </div>
@@ -426,7 +461,7 @@
     <div class="proj-grid">
 
       <div class="proj-card reveal">
-        <div class="proj-top"><h3>Morpheus</h3><span class="tag tag-soc">AI Security</span></div>
+        <div class="proj-top"><h3>Morpheus</h3><span class="tag tag-soc">AI Security · Team</span></div>
         <p>AI-powered scanner that evaluates AI/ML systems for security vulnerabilities in real time and generates actionable risk reports for remediation.</p>
         <a class="proj-link" href="https://github.com/srujan186/Morpheus" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
@@ -540,9 +575,10 @@
   <div class="wrap contact-wrap">
     <div class="eyebrow" style="justify-content:center;">connect</div>
     <h2>Get in touch</h2>
-    <p class="section-intro" style="margin:0 auto 0;">Open to working student roles in IT and AI security — also cloud security, application security and VAPT.</p>
+    <p class="section-intro" style="margin:0 auto 0;">Open to working student roles from January 2027 (up to 20 h/week) in IT and AI security, cloud security, application security and VAPT. Based in Paderborn — happy to work on-site, hybrid or remote.</p>
     <div class="contact-links">
-      <a class="btn btn-primary" href="mailto:shrisvidya28@gmail.com">shrisvidya28@gmail.com</a>
+      <a class="btn btn-primary" href="mailto:shrividya2026@gmail.com">shrividya2026@gmail.com</a>
+      <a class="btn btn-ghost" href="CV_Shrividya_Subramanya.pdf" download>Download CV ↓</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/shrividya-subramanya-7a5aba277/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn btn-ghost" href="https://github.com/Shrividya-hub" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -560,7 +596,7 @@
       { html: 'Scanning experience ... <span class="ok">security internships found</span>' },
       { html: 'Ports open: <span class="warn">AI-SEC</span> <span class="warn">CLOUD</span> <span class="warn">APPSEC</span> <span class="warn">VAPT</span>' },
       { html: 'Certifications: <span class="ok">AWS-CLF-C02 verified</span>' },
-      { html: 'Status: <span class="ok">M.Sc. CS enrolled · open to working student roles</span>' },
+      { html: 'Status: <span class="ok">open to working student roles · from Jan 2027 · 20 h/week</span>' },
       { html: '<span class="path">$ _</span>' }
     ];
     var body = document.getElementById('termBody');
